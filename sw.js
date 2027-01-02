@@ -1,4 +1,4 @@
-/* V3.3: app-scoped worker. No private data, remote push or background polling. */
+/* V4.1: app-scoped worker. No private data, remote push or background polling. */
 self.addEventListener('install', event => {event.waitUntil(self.skipWaiting());});
 self.addEventListener('activate', event => {event.waitUntil(self.clients.claim());});
 // Deliberately network-only: avoids stale prototype assets and future private-data caches.
