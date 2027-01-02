@@ -1,42 +1,25 @@
-# JB Pop Up Crew - Prototype V2.1
+# JB Pop Up Crew V3.3 — GitHub Pages
 
-A mobile-first, static demonstration of a seasonal catch-up app. No build tools, dependencies, backend accounts, API credentials, or installation required.
+This is the V3.2 interactive demo plus installable web app support and a **real, device-local** notification test. Crew data, registration and inter-user notifications are still simulated. Do not enter real personal details yet.
 
-## Publish to GitHub Pages
+## Deploy
+1. Extract the ZIP. Upload every file into the same GitHub Pages publishing folder as your existing `index.html` (usually the root of `main`). Replace `index.html`. Do not upload only the ZIP or put its contents inside an extra folder.
+2. Commit. Under Settings > Pages, check your publishing source and enable Enforce HTTPS. Open the published HTTPS URL after the deployment completes.
+3. Verify the page footer displays Prototype V3.3 (in the interactive demo). Refresh if necessary.
 
-1. Create a public GitHub repository named `jb-pop-up-crew` (or use an existing repository for this demo).
-2. Extract the ZIP. Upload `index.html`, `README.md` and `.nojekyll` to the repository root (not inside a second folder). If using the web uploader, `index.html` alone is enough to run the prototype; `.nojekyll` is optional.
-3. Commit the files to the `main` branch.
-4. Open repository **Settings > Pages**. Under Build and deployment select **Deploy from a branch**, `main`, `/(root)`, then Save.
-5. When published, open the link shown under Settings > Pages. The usual address is `https://YOUR-USERNAME.github.io/jb-pop-up-crew/`.
+## Phone test
+- Android: open the HTTPS site in Chrome. Use the browser menu > Install app or Add to Home screen, if offered. Launch from the icon. Installation is optional for notifications in compatible Android browsers.
+- iPhone/iPad: iOS/iPadOS 16.4 or later, open the HTTPS site in Safari, Share > Add to Home Screen, launch the new icon.
+- On the public welcome screen select Install app / test phone notifications. Alternatively, Explore the interactive demo > My profile > Set up phone notifications.
+- Check Secure connection and Service worker (Active). Enable phone notifications and approve the OS/browser prompt. Tap Send a real test notification. Check your notification shade, then tap the alert. It should return to the app and show a success message. OS notification settings, Focus/Do Not Disturb, and browser support may affect display.
+- Test the alert again, then return to your home screen or lock your phone to check the existing notification. This is **not** a remote delivery test; it is created when you press the button. No SMS, push subscription, VAPID key or Supabase account is used.
+- If blocked, check site permissions and phone notification settings. If the worker remains unavailable, verify all files are in the same published directory and open the HTTPS URL directly in a supported browser (not an embedded viewer).
 
-Official instructions: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+The worker is scoped to the app directory and does not cache pages or personal information. Offline app use is not a V3.3 feature. Local demo data is retained on the same browser/origin where supported; moving to a new origin or installed app may use different storage.
 
-GitHub Pages is public static hosting. Do not upload real customer data, private API keys or SMS provider credentials.
+## Prepare Supabase next (no connection in this release)
+Create an account at https://supabase.com/dashboard and a development project, e.g. `jb-pop-up-crew-dev`. Select a Sydney/Australia region if available and suitable, and retain the database password privately. A free project is adequate for early development subject to plan limits. Use the project Connect dialog to retrieve the Project URL and publishable key (`sb_publishable_...`). These are public client configuration, not privileged credentials. Do not share your database password, secret/service-role key, personal access token, Twilio credentials or VAPID private key; do not put them in GitHub Pages.
 
-## Test the prototype
+Next implementation: design and test row-level security policies for profiles, accepted connections, daily plans, time suggestions, check-ins and notifications; connect authentication; verify with separate test accounts. Configure real SMS verification with Twilio only after auth and abuse controls are ready. Then add Web Push subscriptions and server-side delivery, with VAPID private key in backend secrets. This release does not create tables or connect to Supabase.
 
-- Sign up with sample mobile `0491 570 008` and demo code `123456`. Use a fictional display name. Or choose Explore the demo without registering.
-- On Today, select I'm keen too. Open the notification bell to see the matching-interest alert.
-- In Planner, select a day and time and update your availability.
-- In Crew, accept Sam's incoming request or enter sample mobile `0491 570 007` and simulate acceptance.
-- Use Share invitation (native share sheet when supported) or Copy invitation link. Open the shared link in another browser or private window to see simulated onboarding. The invitation represents sample inviter Alex, not a real cross-device user relationship. Already registered demo sessions can accept the invite on Crew.
-- In My profile, simulate a friend committing to go or arriving. Try checking in and out on Today.
-- Community totals show aggregate sample numbers; My crew shows individual sample members.
-- Reset demo data in My profile to restart. Preferences and plans are saved locally in the current browser only.
-
-## Production integration (not included)
-
-- Supabase: authentication, shared data, access-control policies, real invite tokens and approved friend connections.
-- SMS provider supported by Supabase (e.g. Twilio): real SMS one-time codes, rate limits, abuse protection and account recovery.
-- Web push: user opt-in, subscriptions and server-generated notifications.
-- Location check: explicit permission and venue coordinates; background geofencing is not implemented.
-- Event administration: real dates, opening times, venue and branding.
-
-The demo sends no SMS or push alerts, verifies no real phone numbers, and has no cross-device database. It deliberately accepts only a fictional registration number; friend lookup is simulated without storing entered numbers. Do not enter personal information. Invitation tokens are non-authenticating demo strings and must not be used as production invite tokens. Local preferences are not security controls.
-
-V2.1 validation: JavaScript syntax checked and existing V2 application logic preserved. Visual browser and actual mobile device testing have not been performed for V2.1. Hosting has not been performed.
-
-## V2.1 branding
-
-Brand-inspired styling based on the brewery website (https://jervisbaybrewing.co/) and branding case studies (https://www.studiofriday.com.au/project/destination-brewery-branding and https://yescreative.com.au/work/craft-beer-illustration-for-jervis-bay-brewing-co/). Proposed colours: navy #101E3C, bay blue #287FA8, sunshine #E7B546, bush green #347852, sand white #F8F5EC. These are not verified official brand codes. Fonts are locally available substitutes; no official logo or font files are embedded. All previous local demo features and the storage key are unchanged. To update an existing deployment, replace index.html in the same repository and commit.
+References: https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https ; https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerRegistration/showNotification ; https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/ ; https://supabase.com/docs/guides/getting-started/api-keys
