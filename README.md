@@ -1,25 +1,20 @@
-# JB Pop Up Crew V3.3 — GitHub Pages
+# JB Pop Up Crew V4.0 — development only
 
-This is the V3.2 interactive demo plus installable web app support and a **real, device-local** notification test. Crew data, registration and inter-user notifications are still simulated. Do not enter real personal details yet.
+## Deploy in this order
+1. In the existing Supabase project, use SQL Editor > New query. Copy and run the separate `JB_V4_Database_Update.txt` migration. Do NOT rerun the original setup. Expected: 16 program days and 10 RLS-enabled `jb_` tables. Stop if there is an error.
+2. Extract the V4.0 website ZIP. Upload all contents directly to your existing GitHub Pages publishing branch/root, replacing old files. Retain HTTPS. No SQL, database password, secret key, OTP or private key belongs in the repository. Remove the old `auth-test.html` from the repository; it is no longer required.
+3. Wait for the Pages deployment to succeed, then refresh the website. If using the installed app, close and reopen it. The app does not cache private data or support offline operation.
+4. The welcome screen offers the public program, a local demo, and fictional tester login. Share the demo by appending `?demo=true` to your existing site address. Demo activity never calls Supabase or changes live records. Live session storage is separate.
+5. Before inviting testers, change the fixed test OTPs to private randomly chosen six-digit values in Supabase Phone settings and tell each selected tester their own code privately. Use only the two previously configured fictional mobile numbers. Fixed test codes are not real proof of phone possession. Do not enter real personal information. Do not publish real registration or give out test codes broadly.
 
-## Deploy
-1. Extract the ZIP. Upload every file into the same GitHub Pages publishing folder as your existing `index.html` (usually the root of `main`). Replace `index.html`. Do not upload only the ZIP or put its contents inside an extra folder.
-2. Commit. Under Settings > Pages, check your publishing source and enable Enforce HTTPS. Open the published HTTPS URL after the deployment completes.
-3. Verify the page footer displays Prototype V3.3 (in the interactive demo). Refresh if necessary.
+## Two-phone acceptance test
+- On phone A, open the root website and choose Tester login > Dave. On phone B, choose Sarah. Request verification and enter each configured code. Each signs in and creates their own profile. Verify the two different names.
+- BEFORE connecting, mark Dave keen for today (or another upcoming event day). Sarah must not see Dave's plan. On Dave, open Crew and enter Sarah's fictional number; send a request. Sarah should see a pending request but still not see Dave's plan. Accept the request on Sarah's phone.
+- Within approximately five seconds while both apps are open and not editing fields, Dave and Sarah should see each other's daily plans. Sarah marks Going, chooses afternoon or a time; Dave remains Keen. Verify the unique daily counts and compatibility bars.
+- Suggest a time on Dave; respond as Sarah. Responding must not change the attendance status. Ask who's keen; confirm the other sees the in-app invitation. Try bulk plans and tomorrow's preview.
+- On today's event date, check in as Dave. Sarah should see the self-reported check-in. Check out and confirm disappearance. Check-ins expire after two hours; no location verification is provided.
+- Remove the crew connection. The other account's plans and active check-in must disappear. Test again after signing out. Open the public program: no named plans should appear. Open the demo: only fictional local activity should appear. Confirm the demo does not alter the live counts.
+- Reopen the app and confirm the correct signed-in account persists; sign out before swapping accounts on one device. On the profile page, try local phone notification testing. Remote alerts are not enabled.
 
-## Phone test
-- Android: open the HTTPS site in Chrome. Use the browser menu > Install app or Add to Home screen, if offered. Launch from the icon. Installation is optional for notifications in compatible Android browsers.
-- iPhone/iPad: iOS/iPadOS 16.4 or later, open the HTTPS site in Safari, Share > Add to Home Screen, launch the new icon.
-- On the public welcome screen select Install app / test phone notifications. Alternatively, Explore the interactive demo > My profile > Set up phone notifications.
-- Check Secure connection and Service worker (Active). Enable phone notifications and approve the OS/browser prompt. Tap Send a real test notification. Check your notification shade, then tap the alert. It should return to the app and show a success message. OS notification settings, Focus/Do Not Disturb, and browser support may affect display.
-- Test the alert again, then return to your home screen or lock your phone to check the existing notification. This is **not** a remote delivery test; it is created when you press the button. No SMS, push subscription, VAPID key or Supabase account is used.
-- If blocked, check site permissions and phone notification settings. If the worker remains unavailable, verify all files are in the same published directory and open the HTTPS URL directly in a supported browser (not an embedded viewer).
-
-The worker is scoped to the app directory and does not cache pages or personal information. Offline app use is not a V3.3 feature. Local demo data is retained on the same browser/origin where supported; moving to a new origin or installed app may use different storage.
-
-## Prepare Supabase next (no connection in this release)
-Create an account at https://supabase.com/dashboard and a development project, e.g. `jb-pop-up-crew-dev`. Select a Sydney/Australia region if available and suitable, and retain the database password privately. A free project is adequate for early development subject to plan limits. Use the project Connect dialog to retrieve the Project URL and publishable key (`sb_publishable_...`). These are public client configuration, not privileged credentials. Do not share your database password, secret/service-role key, personal access token, Twilio credentials or VAPID private key; do not put them in GitHub Pages.
-
-Next implementation: design and test row-level security policies for profiles, accepted connections, daily plans, time suggestions, check-ins and notifications; connect authentication; verify with separate test accounts. Configure real SMS verification with Twilio only after auth and abuse controls are ready. Then add Web Push subscriptions and server-side delivery, with VAPID private key in backend secrets. This release does not create tables or connect to Supabase.
-
-References: https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https ; https://developer.mozilla.org/en-US/docs/Web/API/ServiceWorkerRegistration/showNotification ; https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/ ; https://supabase.com/docs/guides/getting-started/api-keys
+## Limitations
+Live reads use foreground polling, not Supabase Realtime. Updates are not instant, and polling pauses while editing or in the background. The 3-person celebration requires a third approved tester; only two are enabled in this build. Live community-wide aggregate attendance is not exposed; the public program is public but named plans remain private. Live invitation-link onboarding, general mobile discovery and real SMS registration are deferred. The live UI covers the core flows, not full parity with the demo; the original interactive demo is retained separately. Notification settings are stored, but remote delivery and geofencing are not implemented. The artwork is extracted from the supplied 2020 brand guide and system fonts are substituted. The database migration and policies have not been executed or verified against the live project; do not use with real personal information until access controls are tested.
